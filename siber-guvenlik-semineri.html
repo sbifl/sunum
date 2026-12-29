@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tıklamadan önce</title>
+<meta name="claude:search" content="9 ve 10. sınıflar için etkileşimli siber güvenlik semineri; yatay kaydırılan bir web sunumu. Anlatım sayfaları ile oltalama mesajında ipucu bulma, tuzak mı güvenli mi oyunu, şifre ölçer, iki adımlı doğrulama simülasyonu, siber zorbalık, sahte görüntü, şantaj, hesap kiralama ve yeni yaş kuralları ile takım yarışması içerir. Sarı, siyah ve kırmızı uyarı levhası renklerinde. Cybersecurity awareness slides, interactive deck.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{--y:#ffd02e;--k:#1c1816;--r:#d62f17;--w:#fff;--p:#fff1bd}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--y);color:var(--k);font:400 clamp(16px,min(1.55vw,2.7vh),30px)/1.45 Rubik,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:grid;padding:clamp(20px,4vh,56px) max(5vw,18px);position:relative}
+.s[hidden]{display:none}.s>div{margin:auto;width:100%;max-width:72em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,72px);align-items:center}
+.yel{background:var(--y)}.wht{background:var(--w)}.blk{background:var(--k);color:var(--w)}.red{background:var(--r);color:var(--w)}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 .45em;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,3.6em,110px)}h2{font-size:clamp(30px,2.15em,66px)}h3{font-size:1.1em;margin:0 0 .3em}
+p{margin:0 0 .8em;max-width:34em}.sm{font-size:max(13px,.72em)}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{min-height:44px;padding:.5em 1.1em;border:0;border-radius:.5em;background:var(--k);color:var(--w);font-weight:700}
+.blk .b{background:var(--y);color:var(--k)}.b:active{transform:translateY(2px)}.b:disabled{opacity:.45;cursor:default}
+.b.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.opt{display:block;width:100%;min-height:44px;text-align:left;padding:.6em .9em;margin:0 0 .5em;border:2px solid currentColor;border-radius:.5em;background:transparent;font-weight:500}
+.opt:hover:not(:disabled){background:var(--p);color:var(--k)}
+.opt.ok{background:var(--k);color:var(--w);border-color:var(--k)}.blk .opt.ok{background:var(--y);color:var(--k);border-color:var(--y)}
+.opt.no{background:var(--r);color:var(--w);border-color:var(--r)}.red .opt.no{background:var(--p);color:var(--k)}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}.red :focus-visible,.blk :focus-visible{outline-color:var(--w)}
+.say{min-height:4.4em;margin-top:.7em;padding:.7em .9em;background:var(--p);color:var(--k);border-radius:.5em}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+aside{display:none}
+.on .in{animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}.on .in:nth-child(2){animation-delay:.08s}.on .in:nth-child(3){animation-delay:.16s}.on .in:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(1.6em)}}
+.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.5)}@keyframes pop{from{transform:scale(.9)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.s>div{margin-block:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="deck">
+
+<style>
+#kapak{overflow:hidden;padding-block:0}
+#kapak .two{height:100%;grid-template-rows:minmax(0,1fr);grid-template-columns:1.05fr 1fr;max-width:none}
+#kapak svg{height:100%;width:100%;max-height:100%;display:block;overflow:visible}
+.sway{transform-origin:260px -200px;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.ring{transform-origin:260px 640px;animation:ring 2.5s infinite}@keyframes ring{0%,80%,100%{transform:rotate(0)}84%,92%{transform:rotate(1.4deg)}88%,96%{transform:rotate(-1.4deg)}}
+@media(max-width:760px){#kapak .two{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0}#kapak .t{padding-top:28px}#kapak svg{overflow:hidden}}
+</style>
+<section class="s yel" id="kapak" data-t="Kapak" data-m="1"><div class="two">
+<div class="t"><h1>Tıklamadan önce</h1><p style="font-size:1.25em">Telefonuna gelen bir mesajla başlayan siber güvenlik semineri</p><p>9 ve 10. sınıflar</p><button class="b" data-go="1">Başlayalım</button></div>
+<svg viewBox="0 0 520 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Bir telefonun üzerinde, oltanın ucuna takılmış sahte hediye mesajı">
+<g class="ring"><rect x="78" y="330" width="364" height="620" rx="46" fill="#1c1816"/><rect x="78" y="330" width="26" height="620" rx="13" fill="#3a322d"/><rect x="96" y="350" width="328" height="600" rx="30" fill="#fff"/><rect x="210" y="364" width="100" height="22" rx="11" fill="#1c1816"/>
+<rect x="118" y="600" width="284" height="66" rx="16" fill="#fff1bd"/><circle cx="150" cy="633" r="17" fill="#1c1816"/><rect x="180" y="617" width="130" height="11" rx="5" fill="#1c1816"/><rect x="180" y="638" width="196" height="9" rx="4" fill="#cbb978"/>
+<rect x="118" y="680" width="284" height="66" rx="16" fill="#fff1bd"/><circle cx="150" cy="713" r="17" fill="#ffd02e"/><rect x="180" y="697" width="96" height="11" rx="5" fill="#1c1816"/><rect x="180" y="718" width="160" height="9" rx="4" fill="#cbb978"/></g>
+<g class="sway"><path d="M260-900V330" stroke="#1c1816" stroke-width="4"/><circle cx="260" cy="338" r="13" fill="none" stroke="#1c1816" stroke-width="8"/>
+<path d="M260 350V580" stroke="#1c1816" stroke-width="13"/><rect x="66" y="430" width="388" height="132" rx="26" fill="#8f1c0b" transform="translate(7 9)"/><path d="M92 430H428a26 26 0 0 1 26 26v80a26 26 0 0 1-26 26H170l-44 38 6-38H92a26 26 0 0 1-26-26v-80a26 26 0 0 1 26-26z" fill="#d62f17"/>
+<text x="96" y="484" fill="#fff" font-family="Rubik,sans-serif" font-weight="800" font-size="30">Tebrikler, kazandın!</text><text x="96" y="526" fill="#fff" font-family="Rubik,sans-serif" font-size="22">Hediyeni almak için tıkla</text>
+<path d="M260 564v10c0 92 124 92 124 8l-26 22" fill="none" stroke="#1c1816" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="440" cy="420" r="30" fill="#1c1816"/><text x="440" y="431" text-anchor="middle" fill="#ffd02e" font-family="Rubik,sans-serif" font-weight="800" font-size="30">1</text></svg>
+</div><aside>1 dk. Selamlaşma. “Bu mesajı alsan ne yapardın?” diye sor, cevapları yorumlamadan dinle. Sunumdaki şirketler, kişiler ve adresler uydurmadır.</aside></section>
+
+<style>
+.ppl{display:grid;grid-template-columns:repeat(10,1fr);gap:.5em;margin:1em 0 .4em}.ppl svg{width:100%;display:block}
+.on .ppl svg{animation:rise .5s both;animation-delay:calc(var(--i)*60ms)}
+.stat{display:grid;grid-template-columns:6.2em 1fr;gap:.8em;align-items:center;margin-bottom:.9em}.stat b{font-size:1.7em;font-weight:800;line-height:1}
+.bar{height:.55em;background:#eee5c9;border-radius:1em;margin-top:.35em;overflow:hidden}.bar i{display:block;height:100%;background:var(--k);border-radius:1em;transform-origin:left}.on .bar i{animation:grow 1.1s .2s both}@keyframes grow{from{transform:scaleX(0)}}
+</style>
+<section class="s wht" id="neden" data-t="Neden biz?" data-m="2"><div><h2>Neredeyse hepimiz çevrim içiyiz</h2><div class="two" style="align-items:start">
+<div><div class="stat"><b>%96,9</b><div>internet kullanıyor<div class="bar"><i style="width:96.9%"></i></div></div></div>
+<div class="stat"><b>%83,4</b><div>sosyal medya kullanıyor<div class="bar"><i style="width:83.4%"></i></div></div></div>
+<div class="stat"><b>%63</b><div>üretken yapay zekâ kullanıyor<div class="bar"><i style="width:63%"></i></div></div></div>
+<div class="stat"><b>%48</b><div>telefonunu en az 30 dakikada bir kontrol ediyor<div class="bar"><i style="width:48%"></i></div></div></div></div>
+<div><h3>Her 10 gençten yaklaşık 1’i siber zorbalığa maruz kalmış</h3><div class="ppl" id="ppl"></div><p>Oran %10,2. Bu sıranın kaç katı insan var bu salonda?</p></div></div>
+<p class="sm">11-17 yaş, Türkiye. Kaynak: TÜİK, Çocuklarda Bilişim Teknolojileri Kullanım Araştırması 2026. Telefon kontrol oranı, cep telefonu kullananlar içindir.</p></div>
+<aside>2 dk. Önce tahmin ettir: “Yaşıtlarınızın yüzde kaçı telefonunu yarım saatte bir kontrol ediyor?” Sonra sayıyı göster.</aside></section>
+
+<style>
+.poll{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:.4em 1em;align-items:center;padding:.6em 0;border-bottom:2px solid #1c181633}.poll .t{height:1.6em;background:#ffe487;border-radius:.4em;overflow:hidden}.poll .t i{display:block;height:100%;background:var(--k);transition:width .4s}
+.cnt{display:flex;align-items:center;gap:.3em}.cnt b{min-width:2em;text-align:center;font-size:1.3em}.cnt .b{padding:0;width:48px}
+@media(max-width:760px){.poll{grid-template-columns:minmax(0,1fr) auto}.poll span{grid-column:1/-1}}
+</style>
+<section class="s yel" id="el-kaldir" data-t="Elleri görelim" data-m="4" data-x><div><h2>Elleri görelim</h2><p>Dürüst cevap ver, kimse yargılamıyor. Kaldırılan elleri say, sayıyı gir.</p><div id="polls"></div><p class="sm" style="margin-top:.8em">Kalkan el sayısı isim olmadan tutulur; sayfa kapanınca silinir.</p></div>
+<aside>4 dk. Elleri say, + tuşuna bas ya da basılı tutmadan 5’er ekle. Kimseyi ismiyle öne çıkarma. En yüksek çubuğa birlikte bakın: seminerin en önemli bölümü orası.</aside></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:1.4em;margin-top:.8em}.cols p{margin:0}.cols svg{width:5em;height:5em;display:block;margin-bottom:.5em}
+.lead{font-size:1.1em;max-width:40em}
+.rows>div{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:.3em 1.4em;padding:.6em 0;border-top:2px solid #1c181633}.rows b{font-size:1.1em}.rows .hd{border:0;padding:0 0 .3em;font-weight:700}
+.blk .rows>div,.red .rows>div{border-color:#ffffff55}
+.path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3em;margin-top:2.6em;padding-top:2.4em}.path::before{content:"";position:absolute;top:.8em;left:0;right:0;height:5px;background:currentColor;border-radius:5px}
+.path>div{position:relative}.path>div::before{content:"";position:absolute;top:-2.15em;left:0;width:1.1em;height:1.1em;border-radius:50%;background:currentColor;box-shadow:0 0 0 .3em var(--bgc)}.path p{margin:0}
+.mv{position:absolute;top:-.25em;left:0;width:3em;z-index:1}.on .mv{animation:mv 9s ease-in-out infinite}@keyframes mv{0%,12%{left:0}28%,40%{left:25.6%}54%,66%{left:51.2%}80%,100%{left:76.8%}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:1em}.cols svg{width:3.4em;height:3.4em}.rows>div{grid-template-columns:minmax(0,1fr)}.rows .hd{display:none}.path{grid-template-columns:minmax(0,1fr);margin-top:.6em;padding:0 0 0 2.2em}.path::before{top:0;bottom:0;left:.45em;right:auto;width:5px;height:auto}.path>div::before{top:.2em;left:-2.2em}.mv{display:none}}
+</style>
+<section class="s blk" id="neyi-korur" data-t="Siber güvenlik neyi korur?" data-m="3" data-x><div><h2>Siber güvenlik bilgisayarı değil, seni korur</h2><p class="lead">Telefonunda yalnızca uygulamalar yok. Kim olduğun, kiminle konuştuğun, nerede olduğun da orada. Saldırganların çoğu sistemi değil, insanı hedef alır: merakı, korkuyu, aceleyi.</p>
+<div class="cols">
+<div class="in"><svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="17" fill="#ffd02e"/><path d="M8 78c0-24 14-33 32-33s32 9 32 33z" fill="#ffd02e"/></svg><h3>Kimliğin</h3><p>Hesapların, adın, fotoğrafların. Senin yerine geçen biri arkadaşlarını da kandırır.</p></div>
+<div class="in"><svg viewBox="0 0 80 80"><rect x="4" y="16" width="72" height="48" rx="8" fill="#ffd02e"/><path d="M4 28h72v10H4z" fill="#1c1816"/><rect x="12" y="48" width="24" height="6" fill="#d62f17"/></svg><h3>Paran</h3><p>Kart bilgisi, oyun bakiyesi, banka hesabın. Ailenin parası da buna dâhil.</p></div>
+<div class="in"><svg viewBox="0 0 80 80"><path d="M6 8h68v46H36L18 72V54H6z" fill="#ffd02e"/><path d="M40 45 25 31c-7-9 7-19 15-8 8-11 22-1 15 8z" fill="#d62f17"/></svg><h3>İlişkilerin</h3><p>Özel konuşmaların ve arkadaşlıkların. Bir ekran görüntüsü yılların güvenini bozabilir.</p></div>
+<div class="in"><svg viewBox="0 0 80 80"><path d="M40 4 72 15v22c0 20-14 32-32 40C22 69 8 57 8 37V15z" fill="#ffd02e"/><path d="M24 39l12 12 21-24" fill="none" stroke="#1c1816" stroke-width="8"/></svg><h3>Huzurun</h3><p>Tehdit, dışlanma ve utandırma. Siber zorbalık da bir siber güvenlik konusudur.</p></div>
+</div></div><aside>3 dk, anlatım. Seminerin ana cümlesi: “Bugün kod değil, davranış konuşacağız.” Her başlığa salonun bildiği gündelik bir örnek ver.</aside></section>
+
+<section class="s yel" id="olta-nasil" data-t="Oltalama nasıl ilerler?" data-m="2" style="--bgc:var(--y)"><div><h2>Bir oltalama saldırısı dört adımda ilerler</h2><p class="lead">Hesap çalan kişi çoğu zaman şifre kırmaz. Şifreyi sana yazdırır.</p>
+<div class="path"><svg class="mv" viewBox="0 0 60 44" aria-hidden="true"><rect x="2" y="2" width="56" height="40" rx="6" fill="#d62f17"/><path d="M4 6l26 20L56 6" fill="none" stroke="#fff" stroke-width="5"/></svg>
+<div><h3>Hazırlık</h3><p>Bildiğin bir kargo, okul, oyun ya da banka taklit edilir. Bazen çalınmış bir arkadaş hesabı kullanılır.</p></div>
+<div><h3>Yem</h3><p>Ödül, ceza ya da merak: “Kazandın”, “Hesabın kapanacak”, “Bu videodaki sen misin?”</p></div>
+<div><h3>Sahte sayfa</h3><p>Bağlantı, gerçeğinin aynısı görünen bir giriş ekranı açar. Yazdığın her şey karşı tarafa gider.</p></div>
+<div><h3>Yayılma</h3><p>Hesabın ele geçer, kurtarma bilgileri değişir. Sıradaki mesaj senin adınla arkadaşlarına gider.</p></div></div>
+<p class="lead" style="margin:1.4em 0 0"><b>Zinciri kırmak için en kolay an ikinci adımdır.</b> Bir mesaj sende güçlü bir duygu uyandırıyorsa, bekle ve uygulamayı kendin aç.</p></div>
+<aside>2 dk, anlatım. Zarf ilerlerken adımları sırayla anlat. Sonraki sayfada aynı şeyi gerçek görünen bir mesaj üzerinde bulacaklar.</aside></section>
+
+<style>
+.ph{max-width:24em;margin:auto;background:var(--k);border-radius:2.2em;padding:.7em;box-shadow:.5em .6em 0 #1c181622}.ph>div{background:#fff;color:var(--k);border-radius:1.6em;padding:1.1em}
+.clue{display:inline;border:0;background:none;padding:.1em 0;text-align:left;border-radius:.2em;font-weight:inherit;line-height:1.7}.clue:hover{background:var(--p)}.clue.f{background:var(--r);color:#fff;padding:.1em .3em}
+.msg{background:#f3efe4;border-radius:1em 1em 1em .2em;padding:.8em 1em;margin-top:.8em}
+</style>
+<section class="s wht" id="oltalama" data-t="Beş ipucu" data-m="4"><div class="two"><div><h2>Bu mesajda beş ipucu saklı</h2><p>Oltalama, seni kandırıp bilgi ya da para almak için yazılmış sahte mesajdır. Şüpheli yerlere dokun.</p><p><b id="cn">0 / 5</b> bulundu</p><div class="say" id="cs" aria-live="polite">Nereden başlardın?</div></div>
+<div class="ph"><div><button class="clue" data-c="0"><b>+90 555 000 00 00</b></button><div class="sm">SMS, bugün 23.47</div><div class="msg"><button class="clue" data-c="1">Sayın müşterimiz,</button> kargonuz depoda bekliyor. <button class="clue" data-c="2">2 saat içinde işlem yapılmazsa iade edilecektir.</button><br><button class="clue" data-c="3">14,90 TL ücreti kart bilgilerinizle ödeyin:</button><br><button class="clue" data-c="4"><u>kargokus-odeme.example</u></button></div><p class="sm" style="margin:1em 0 0">KargoKuş uydurma bir firmadır.</p></div></div></div>
+<aside>4 dk. Salondan ipucu iste, söylenen yere dokun. Beşi de bulununca özetle: tanımadığın gönderen + acele + para ya da bilgi isteği = dur.</aside></section>
+
+<style>
+.url{font-size:1.12em;overflow-wrap:anywhere}.url em{font-style:normal;transition:background .3s}.show em{background:var(--y);color:var(--k);border-radius:.2em;padding:0 .2em;font-weight:700}
+</style>
+<section class="s blk" id="adres" data-t="Adres okuma" data-m="3" data-x><div class="two"><div><h2>Adresi sondan başa oku</h2><p>Bir sitenin asıl sahibi, ilk eğik çizgiden hemen önceki uzantı ile onun solundaki isimdir. Gerisi süs olabilir.</p><p>Adresin başındaki kilit işareti yalnızca bağlantının şifreli olduğunu söyler. Sahte sitelerde de kilit bulunur.</p></div>
+<div><h3>KargoKuş’un gerçek adresi: kargokus.example<br>Hangisi ona ait?</h3><div id="urls"></div><div class="say" id="us" aria-live="polite">Salon oylasın, sonra dokun.</div></div></div>
+<aside>3 dk. Her seçenek için el kaldırt. .com.tr gibi iki parçalı uzantılarda, .com.tr’nin solundaki isme bakılır; bunu tahtada bir örnekle göster.</aside></section>
+
+<style>
+#gm{max-width:30em;margin:0 auto .8em;background:#fff;border-radius:1em;padding:1.1em 1.3em;min-height:9.2em;color:var(--k)}#gm.fly{animation:pop .35s}
+.dots{display:flex;gap:.4em;margin-top:.7em;justify-content:center}.dots i{width:.9em;height:.9em;border-radius:50%;box-shadow:inset 0 0 0 2px var(--k)}.dots .y{background:var(--k)}.dots .n{background:var(--r);box-shadow:none}
+</style>
+<section class="s yel" id="tuzak" data-t="Tuzak mı, güvenli mi?" data-m="6" data-x><div style="max-width:44em;text-align:center"><h2>Tuzak mı, güvenli mi?</h2><div id="gm" style="text-align:left"></div><div class="row" style="justify-content:center"><button class="b" id="gt" style="background:var(--r)">Tuzak</button><button class="b" id="gs">Güvenli</button></div><div class="say" id="ge" aria-live="polite" style="text-align:left;background:#fff"></div><div class="row" style="justify-content:center;margin-top:.6em"><button class="b alt" id="gn">Sıradaki mesaj</button></div><div class="dots" id="gd"></div></div>
+<aside>6 dk. Tuzak diyenler ayağa kalksın, güvenli diyenler otursun. Cevabı açmadan önce iki tarafa da “Neden?” diye sor. Dördüncü mesaj tartışma çıkarır; bu iyi.</aside></section>
+
+<section class="s wht" id="sifre-nasil" data-t="Şifreler nasıl kaybolur?" data-m="2" data-x><div><h2>Şifreler dört yoldan kaybolur</h2><div class="rows">
+<div class="hd"><span>Yol</span><span>Nasıl olur?</span><span>Seni ne korur?</span></div>
+<div><b>Sızıntı</b><span>Üye olduğun bir sitenin verileri çalınır, e-postan ve şifren listelere düşer.</span><span>Her hesapta farklı şifre</span></div>
+<div><b>Tahmin</b><span>Programlar isim, takım, doğum yılı ve yaygın kelimeleri saniyeler içinde dener.</span><span>Uzun ve rastgele parola</span></div>
+<div><b>Oltalama</b><span>Sahte sayfaya kendin yazarsın.</span><span>Geçiş anahtarı ve iki adımlı doğrulama</span></div>
+<div><b>Zararlı yazılım</b><span>Oyun hilesi, “ücretsiz premium” ya da kırık program diye indirdiğin dosya, kayıtlı şifreleri kopyalar.</span><span>Yalnızca resmî mağaza ve güncel cihaz</span></div></div></div>
+<aside>2 dk, anlatım. Hile ve kırık program satırında dur; bu yaşta en sık karşılaşılan yol olabilir.</aside></section>
+
+<style>
+#pw{width:100%;font:500 1.2em Rubik,sans-serif;padding:.6em .7em;border:3px solid var(--k);border-radius:.5em;background:#fff;color:var(--k)}
+#pt{font-size:clamp(34px,2.9em,84px);font-weight:800;line-height:1.05}.meter{height:1em;background:#eee5c9;border-radius:1em;overflow:hidden;margin:.7em 0}.meter i{display:block;height:100%;width:0;background:var(--r);transition:width .5s,background .5s}
+.chip{border:2px solid var(--k);background:#fff;border-radius:2em;padding:.3em .9em;min-height:44px}
+</style>
+<section class="s wht" id="sifre" data-t="Şifre ölçer" data-m="5"><div class="two"><div><h2>Uzunluk, karmaşıklığı yener</h2><p>İyi parola uzun, rastgele ve yalnızca tek bir hesaba ait olandır. Birbiriyle ilgisiz beş altı kelime hem güçlüdür hem akılda kalır.</p><p>En kolayı: parola yöneticisi üretsin, o hatırlasın. Site destekliyorsa geçiş anahtarı (passkey) kullan; oltalama sitesi onu çalamaz.</p></div>
+<div><label for="pw"><b>Bir örnek dene.</b> Gerçek şifreni yazma, ekran yansıyor!</label><input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" style="margin:.4em 0"><div class="row" id="chips"></div><p style="margin:.9em 0 0">Tahmini kırılma süresi</p><div id="pt" aria-live="polite"></div><div class="meter"><i id="pm"></i></div><p id="pe" style="min-height:2.9em"></p><p class="sm">Kaba tahmin. Varsayım: saldırgan, sızmış bir veri üzerinde saniyede 10 milyar deneme yapıyor. Yazdıkların kaydedilmez, hiçbir yere gönderilmez.</p></div></div>
+<aside>5 dk. Örneklere soldan sağa dokun. Sonra salondan uydurma bir parola iste. Cümle içinden ya da şarkı sözünden alınan kelimeler rastgele sayılmaz.</aside></section>
+
+<style>
+.dom{display:grid;grid-template-columns:repeat(6,1fr);gap:.7em;margin:2.4em 0 1em;padding-bottom:.4em;border-bottom:5px solid var(--y)}
+.dom div{height:9.5em;background:var(--y);color:var(--k);border-radius:.6em;display:grid;place-items:center;text-align:center;font-weight:700;transform-origin:100% 100%;transition:transform .5s cubic-bezier(.5,0,.9,.6),background .3s,color .3s}
+.dom .d{background:var(--r);color:#fff;transform:rotate(15deg)}.dom .d:last-child{transform:translateY(8%) rotate(5deg)}
+.dom span{writing-mode:vertical-rl;transform:rotate(180deg)}
+</style>
+<section class="s blk" id="domino" data-t="Domino" data-m="2" data-x><div><h2>Bir şifre düşerse kaç hesap düşer?</h2><p>Küçük bir oyun sitesinden veriler sızdı. Saldırganlar aynı e-posta ve şifreyi başka yerlerde de otomatik dener.</p><div class="dom" id="dom"></div><div class="row"><label class="row"><input type="checkbox" id="dq" style="width:24px;height:24px;accent-color:var(--y)"> Her hesapta farklı şifre var</label><button class="b" id="dg">Oyun sitesinden sızdır</button><button class="b alt" id="dr" style="background:none;color:#fff">Yeniden diz</button></div><div class="say" id="ds" aria-live="polite">Önce kutuyu boş bırakıp sızdır. Sonra işaretleyip yeniden dene.</div></div>
+<aside>2 dk. İlk turda kaç hesabın düşeceğini tahmin ettir. Vurgu: önce e-posta hesabını güçlendir, çünkü diğer şifreler oradan sıfırlanır.</aside></section>
+
+<style>
+.trk{position:relative;height:9em;margin:1em 0;background:var(--y);border-radius:.8em;overflow:hidden}.trk .g{position:absolute;top:0;bottom:0;width:1.3em;background:var(--k);color:#fff;display:grid;place-items:center;transition:transform .5s}.trk .g span{writing-mode:vertical-rl;font-size:max(13px,.7em);font-weight:700}
+.trk .open{transform:translateY(-100%)}.trk .me{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-weight:800}.trk .th{position:absolute;left:3%;top:50%;margin-top:-1.4em;width:2.8em;height:2.8em;transition:left .8s ease-in-out}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<section class="s wht" id="iki-adim" data-t="İki adımlı doğrulama" data-m="3"><div><h2>İkinci kapı, çalınan şifreyi işe yaramaz hâle getirir</h2><div class="trk" id="trk"><div class="g" id="g1" style="left:38%"><span>Şifre</span></div><div class="g" id="g2" style="left:64%"><span>Kod</span></div><svg class="th" id="th" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#d62f17"/><path d="M9 25q21-9 42 0v9q-10 8-17 0-4-4-8 0-7 8-17 0z" fill="#1c1816"/><circle cx="20" cy="30" r="3.4" fill="#fff"/><circle cx="40" cy="30" r="3.4" fill="#fff"/></svg><div class="me">Hesabın</div></div>
+<div class="row"><label class="row"><input type="checkbox" id="fa" style="width:24px;height:24px;accent-color:#1c1816"> İki adımlı doğrulama açık</label><button class="b" id="fg">Saldırıyı başlat</button></div><div class="say" id="fs" aria-live="polite">Saldırgan şifreni zaten ele geçirmiş. Ne olacak?</div>
+<p style="margin:.9em 0 0;max-width:none"><b>Kodu kimseye verme.</b> “Yanlışlıkla sana gönderdim, atar mısın?” diyen kişi arkadaşın bile olsa hesabı çalınmış olabilir. Uygulamadan gelen kod, SMS kodundan daha güvenlidir.</p></div>
+<aside>3 dk. Önce kapalı, sonra açık çalıştır. Kaç kişinin sosyal medyasında açık olduğunu sor. Uygulamalarda genellikle Ayarlar içindeki Güvenlik bölümündedir.</aside></section>
+
+<style>
+.pic{position:relative;background:#fff;padding:.6em .6em 0;border-radius:.6em;color:var(--k)}.pic svg{width:100%;max-height:58vh;display:block}
+.hs{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid #fff;background:var(--r);color:#fff;font-weight:800;padding:0;animation:pulse 1.8s infinite}.hs.f{background:var(--k);animation:none}@keyframes pulse{50%{transform:scale(1.14)}}
+.pwrap{position:relative}
+</style>
+<section class="s red" id="ayak-izi" data-t="Dijital ayak izi" data-m="4" data-x><div class="two"><div><h2>Tek fotoğraf ne kadarını anlatıyor?</h2><p>Ece “yeni sezon başlasın” yazıp bu fotoğrafı herkese açık paylaştı. Noktalara dokun, bir yabancının neler öğrendiğini gör.</p><div class="say" id="hsay" aria-live="polite">Henüz hiçbir şey bilmiyoruz.</div><p style="margin-top:.8em"><b id="hc">0 / 5</b> bilgi toplandı</p></div>
+<div class="pic"><div class="pwrap"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" style="aspect-ratio:600/460;max-height:none" role="img" aria-label="Pencere önünde okul formasıyla duran bir öğrencinin çizimi">
+<rect width="600" height="460" fill="#ffe487"/><rect x="30" y="40" width="200" height="190" fill="#1c1816"/><rect x="40" y="50" width="180" height="170" fill="#bfe3ee"/><path d="M40 170h50v-60h46v40h40v-24h44v94H40z" fill="#7da9b8"/><path d="M130 50v170M40 135h180" stroke="#1c1816" stroke-width="6"/><rect x="58" y="146" width="66" height="26" fill="#1f4fa0"/><text x="91" y="164" text-anchor="middle" font-family="Rubik" font-weight="700" font-size="13" fill="#fff">Lale Sk.</text>
+<rect x="440" y="46" width="130" height="150" fill="#fff"/><rect x="440" y="46" width="130" height="26" fill="#d62f17"/><g fill="#cbb978"><rect x="452" y="84" width="46" height="12"/><rect x="510" y="84" width="46" height="12"/><rect x="452" y="106" width="46" height="12"/><rect x="452" y="128" width="46" height="12"/><rect x="510" y="128" width="46" height="12"/><rect x="510" y="150" width="46" height="12"/></g><rect x="510" y="106" width="46" height="12" fill="#1c1816"/>
+<path d="M170 460c0-130 50-170 130-170s130 40 130 170z" fill="#1c1816"/><path d="M365 303c45 22 65 70 65 157h-50z" fill="#3a322d"/><path d="M270 250h60v46q-30 26-60 0z" fill="#c98f66"/><ellipse cx="300" cy="190" rx="62" ry="74" fill="#e0a97e"/><path d="M232 215c-14-90 20-130 70-130s88 40 68 132c-6-50-28-74-52-84-22 24-60 26-76 24-6 16-8 34-10 58z" fill="#5a2e18"/><circle cx="277" cy="194" r="6" fill="#1c1816"/><circle cx="324" cy="194" r="6" fill="#1c1816"/><path d="M280 226q21 17 42 0" stroke="#1c1816" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M336 340h50v32q-6 24-25 32-19-8-25-32z" fill="#ffd02e"/><path d="M348 356h26M348 368h26" stroke="#1c1816" stroke-width="4"/>
+<rect y="420" width="600" height="40" fill="#a9713f"/><g transform="rotate(-7 120 410)"><rect x="50" y="378" width="140" height="58" rx="5" fill="#fff"/><path d="M62 390v34M68 390v34M76 390v34M80 390v34M88 390v34" stroke="#1c1816" stroke-width="3"/><rect x="102" y="392" width="74" height="9" fill="#d62f17"/><rect x="102" y="410" width="54" height="7" fill="#1c1816"/></g></svg><div id="hs"></div></div><p style="margin:0;padding:.5em 0" class="sm"><b>ece.example</b>, konum: Spor salonu, her salı 18.00</p></div></div>
+<aside>4 dk. Beş bilgi toplandıktan sonra sor: “Bu bilgilerle Ece’yi okul çıkışında bulmak ne kadar sürer?” Çözüm paylaşmamak değil: hesabı gizliye almak, konumu kapatmak, paylaşmadan önce arka plana bakmak.</aside></section>
+
+<style>.ch{background:#fff;color:var(--k);border-radius:1em;padding:1em;max-width:26em;margin:auto}.ch p{background:#f3efe4;border-radius:.9em .9em .9em .2em;padding:.5em .8em;margin:0 0 .5em;width:fit-content;max-width:88%}.ch p.r{background:var(--r);color:#fff}.on .ch p{animation:rise .5s both}.on .ch p:nth-of-type(2){animation-delay:.5s}.on .ch p:nth-of-type(3){animation-delay:1s}.on .ch p:nth-of-type(4){animation-delay:1.5s}
+dl{margin:0}dt{font-weight:700;font-size:1.08em}dd{margin:0 0 .6em}</style>
+<section class="s red" id="zorbalik-nedir" data-t="Siber zorbalık nedir?" data-m="3"><div class="two"><div><h2>Siber zorbalık “şakalaşma” değildir</h2><p>Birini dijital ortamda bilerek ve çoğunlukla tekrar tekrar incitmektir. Karşıdaki gülmüyorsa şaka bitmiştir.</p>
+<div class="ch"><b class="sm">Sınıf grubu (o hariç)</b><p>Bugünkü sunumu gördünüz mü 😂</p><p>Videoya çektim, atıyorum</p><p class="r">Sticker yaptım, herkes kullansın</p><p>Sakın ona söylemeyin</p></div></div>
+<dl><dt>Dışlama</dt><dd>Onsuz grup kurmak, gruptan atmak, herkesin içinde yok saymak</dd><dt>İfşa</dt><dd>Özel konuşmayı, fotoğrafı ya da sırrı izinsiz paylaşmak</dd><dt>Taklit</dt><dd>Adına sahte hesap ya da “itiraf” sayfası açmak</dd><dt>Söylenti</dt><dd>Doğru olmadığını bildiğin bir şeyi yaymak</dd><dt>Montaj</dt><dd>Fotoğrafını sticker’a, “caps”e ya da yapay zekâ görüntüsüne çevirmek</dd><dt>Yüklenme</dt><dd>Kalabalık hâlinde yorum ve mesaj yağdırmak</dd></dl></div>
+<aside>3 dk, anlatım. Sohbet uydurmadır. Şu cümleyi söyle: “Bu grupta dört kişi yazdı ama kaç kişi okudu ve sustu?” Kimseden isim ya da örnek isteme.</aside></section>
+
+<section class="s wht" id="neden-agir" data-t="Neden bu kadar ağır?" data-m="2"><div><h2>Ekrandaki zorbalık eve kadar gelir</h2><div class="two" style="align-items:start"><div class="rows" style="--x:1">
+<div style="grid-template-columns:1fr 2fr"><b>Bitmez</b><span>Okul çıkışında kesilmez. Telefon gece de açık.</span></div>
+<div style="grid-template-columns:1fr 2fr"><b>Kalabalıktır</b><span>Koridorda beş kişi görür, grupta beş yüz kişi.</span></div>
+<div style="grid-template-columns:1fr 2fr"><b>Kalıcıdır</b><span>Silinse bile birinin galerisinde durabilir.</span></div>
+<div style="grid-template-columns:1fr 2fr"><b>Yüzsüzdür</b><span>Yazan, karşısındakinin ağladığını görmez.</span></div></div>
+<div><h3>Maruz kalanlar bunu nerede yaşadı?</h3>
+<div class="stat"><b>%56,5</b><div>anlık mesajlaşma<div class="bar"><i style="width:56.5%;background:var(--r)"></i></div></div></div><div class="stat"><b>%51,1</b><div>SMS<div class="bar"><i style="width:51.1%"></i></div></div></div><div class="stat"><b>%40,7</b><div>sosyal medya<div class="bar"><i style="width:40.7%"></i></div></div></div><div class="stat"><b>%24,9</b><div>internet oyunları<div class="bar"><i style="width:24.9%"></i></div></div></div><p class="sm">TÜİK 2026. Birden fazla yanıt verilebildiği için toplam 100’ü aşar.</p></div></div>
+<p style="max-width:none;margin:.6em 0 0"><b>Bir arkadaşında fark edebileceklerin:</b> telefonuna bakınca yüzünün düşmesi, okula gelmek istememesi, gruplardan çıkması, uykusuzluk, içine kapanma. Kesin kanıt değildir ama “İyi misin?” demek için yeterlidir.</p></div>
+<aside>2 dk, anlatım. En çok sosyal medyada değil, sınıf gruplarının olduğu mesajlaşma uygulamalarında yaşandığını vurgula.</aside></section>
+
+<section class="s wht" id="zorbalik" data-t="Zorbalık: sen ne yapardın?" data-m="5"><div class="two"><div><h2>Sınıf grubunda bir arkadaşının montajlanmış fotoğrafı dolaşıyor</h2><p>Herkes gülüyor. Sen yalnızca görüyorsun. Ne yaparsın?</p><div id="zb"></div></div>
+<div><div class="say" id="zs" aria-live="polite" style="margin:0 0 1em">Her seçeneğin bir sonucu var. Sırayla deneyin.</div><p><b>Zorbalık yapanların %73,3’ü</b>, maruz kalanın yüz yüze tanıdığı bir arkadaş ya da akran. Ekranın arkasındaki kişi çoğu zaman aynı koridorda. <span class="sm">(TÜİK 2026)</span></p>
+<p style="margin:0"><b>%23,6</b> ise siber zorbalığa tanık olduğunu söylüyor. Tanıklar, maruz kalanların iki katından fazla.</p></div></div>
+<aside>5 dk. Yavaşla, şakayı bırak. Salonda bunu yaşayan biri olabilir; kimseden kişisel örnek isteme. Seminerden sonra yanına ya da rehberlik servisine gelebileceklerini söyle.</aside></section>
+
+<section class="s yel" id="ne-yapmali" data-t="Zorbalıkta ne yapmalı?" data-m="2"><div><h2>Üç rolün üçünde de yapabileceğin bir şey var</h2><div class="cols" style="--c:3">
+<div class="in"><h3 style="font-size:1.35em">Sana yapılıyorsa</h3><p>Cevap yazma, tartışma büyür.<br>Ekran görüntüsü al, tarih görünsün.<br>Engelle ve platforma şikâyet et.<br>Aynı gün bir yetişkine anlat.</p><p style="margin-top:.6em"><b>Bu senin suçun değil.</b></p></div>
+<div class="in"><h3 style="font-size:1.35em">Tanık olduysan</h3><p>Beğenme, iletme, gülme.<br>Ona özelden yaz: “Yanındayım.”<br>Güvendeysen grupta “Yeter” de.<br>Bir öğretmene haber ver.</p><p style="margin-top:.6em"><b>Seyirci kaldıkça sayı büyür.</b></p></div>
+<div class="in"><h3 style="font-size:1.35em">Sen yaptıysan</h3><p>Hemen dur ve sil.<br>Gönderdiğin kişilerden de silmelerini iste.<br>Bahane üretmeden özür dile.<br>Düzeltmek için bir yetişkinden destek al.</p><p style="margin-top:.6em"><b>Hata yapmış olmak, devam etmek zorunda olduğun anlamına gelmez.</b></p></div></div>
+<p class="lead" style="margin:1.3em 0 0">Kendine zarar vermeyi düşünüyorsan ya da bir arkadaşın bunu söylediyse sır tutma. Hemen bir yetişkine söyle, acil durumda 112’yi ara.</p></div>
+<aside>2 dk, anlatım. Üçüncü sütunu suçlamadan anlat; salonda zorbalık yapmış öğrenciler de var ve onlara çıkış yolu göstermek işe yarar.</aside></section>
+
+<style>.gl{width:100%;max-height:62vh}.on .gl .a{animation:gl 4s steps(1) infinite}@keyframes gl{0%,60%{transform:translateX(0)}64%{transform:translateX(-14px)}68%{transform:translateX(11px)}72%,100%{transform:translateX(0)}}.on .gl .sc{animation:scn 4s linear infinite}@keyframes scn{from{transform:translateY(0)}to{transform:translateY(330px)}}</style>
+<section class="s blk" id="sahte-goruntu" data-t="Yapay zekâyla sahte görüntü" data-m="3"><div class="two"><svg class="gl" viewBox="0 0 400 400" role="img" aria-label="Yarısı gerçek, yarısı yapay görüntü olan bir portre"><rect width="400" height="400" rx="20" fill="#ffd02e"/><path d="M70 400c0-80 50-110 130-110s130 30 130 110z" fill="#1c1816"/><path d="M168 240h64v60q-32 26-64 0z" fill="#b9805a"/><ellipse cx="200" cy="175" rx="78" ry="92" fill="#e0a97e"/><path d="M116 190C96 80 140 44 204 48c70 4 98 60 80 146-10-54-40-76-74-84-28 22-60 24-78 22-8 18-12 36-16 58z" fill="#5a2e18"/><circle cx="172" cy="182" r="8" fill="#1c1816"/><circle cx="230" cy="182" r="8" fill="#1c1816"/><path d="M176 222q24 14 48 0" stroke="#1c1816" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="a"><clipPath id="hf"><path d="M200 0h200v400H200z"/></clipPath><g clip-path="url(#hf)"><rect x="200" width="200" height="400" fill="#d62f17"/><g fill="none" stroke="#fff" stroke-width="3"><path d="M70 400c0-80 50-110 130-110s130 30 130 110"/><ellipse cx="200" cy="175" rx="78" ry="92"/><ellipse cx="200" cy="175" rx="40" ry="92"/><path d="M122 140h156M116 175h162M124 215h152M204 48c70 4 98 60 80 146M200 83v184"/><circle cx="230" cy="182" r="13"/><path d="M200 230q12 0 24-8"/></g></g></g><rect class="sc" x="20" y="30" width="360" height="5" fill="#fff"/></svg>
+<div><h2>Görüntü sahte, zarar gerçek</h2><p>Yapay zekâ araçları tek bir fotoğraftan sahte video, ses, hatta müstehcen görüntü üretebiliyor. Türkiye’deki okullarda da örnekleri haberlere yansıdı.</p><p><b>Bu bir uygulama denemesi değil.</b> Başkasının böyle bir görüntüsünü yapmak, göndermek ya da saklamak ağır bir suç olabilir. “Sadece ben yaptım, paylaşmadım” savunma değildir.</p><p><b>Sana yapılırsa:</b> Görüntüyü kimseye iletme. Nerede paylaşıldığını, kullanıcı adını ve saati not et. Platforma şikâyet et, aynı gün ailene ya da rehberliğe söyle.</p><p style="margin:0"><b>Sana gelirse:</b> İletme, sil, gönderene “Bunu yayma” de ve bir yetişkine haber ver.</p></div></div>
+<aside>3 dk, anlatım. Ciddi bir tonla geç, araç adı verme. Kaynak: Yeni Şafak ve Haber7’nin 2026 haberleri.</aside></section>
+
+<style>
+.wave{display:flex;gap:.3em;height:4em;align-items:center;justify-content:center;margin:.8em 0}.wave i{width:.35em;background:var(--r);border-radius:1em;height:100%;animation:wv 1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-130ms)}@keyframes wv{from{transform:scaleY(.18)}}
+</style>
+<section class="s yel" id="yapay-zeka" data-t="Taklit ses" data-m="4" data-x><div class="two"><div class="ph"><div style="text-align:center"><div class="sm">Bilinmeyen numara arıyor</div><h3 style="font-size:1.5em;margin-top:.3em">“Benim, abin”</h3><div class="wave" id="wv"></div><p style="margin:auto">“Kaza yaptım, telefonum kırıldı. Hemen para lazım. Annemlere söyleme, panik olmasınlar.”</p></div></div>
+<div><h2>Ses onun sesi. Peki arayan o mu?</h2><p>Yapay zekâ kısa bir kayıttan ses, tek fotoğraftan sahte görüntü üretebiliyor. Ne yaparsın?</p><div id="ai"></div><div class="say" id="as" aria-live="polite" style="background:#fff">Bir seçenek seçin.</div></div></div>
+<aside>4 dk. Aile parolası önerisini eve ödev olarak ver. Sohbet botlarına da değin: şifre, kimlik, özel fotoğraf ya da arkadaşının sırrı yazılmaz.</aside></section>
+
+<section class="s red" id="santaj" data-t="Oyun arkadaşlığından şantaja" data-m="3" style="--bgc:var(--r)"><div><h2>Oyundaki “arkadaş” ne zaman tehlikeye dönüşür?</h2><p class="lead">Tanımadığın herkes kötü niyetli değil. Ama tuzak kuranlar benzer bir yol izler.</p>
+<div class="path"><div><h3>Yakınlaşma</h3><p>Oyunda yardım eder, hediye yollar, seni herkesten iyi anladığını söyler.</p></div><div><h3>Kapalı alan</h3><p>“Burada rahat konuşamıyoruz” diyerek özel mesaja ya da kapalı bir gruba çağırır.</p></div><div><h3>Sır</h3><p>Fotoğraf, ses ya da kişisel bilgi ister. “Ailene söyleme, anlamazlar” der.</p></div><div><h3>Tehdit</h3><p>Elindekini yaymakla korkutur. Para, yeni görüntü ya da başkasına zarar veren bir “görev” ister.</p></div></div>
+<div style="background:var(--p);color:var(--k);border-radius:.6em;padding:1em 1.2em;margin-top:1.4em"><h3>Dördüncü adımdaysan bile çıkış var</h3><p style="margin:0;max-width:none">Suçlu olan sen değilsin. İsteneni yapma; ödeme de yeni görüntü de tehdidi bitirmez. Konuşmaları silme. Güvendiğin bir yetişkine aynı gün anlat, birlikte polise ya da savcılığa gidin. Geç kalmış sayılmazsın.</p></div></div>
+<aside>3 dk, anlatım. Yavaş anlat. Sonunda: “Bunu yaşayan biri varsa seminerden sonra benimle ya da rehber öğretmenle konuşabilir.”</aside></section>
+
+<style>.coin{width:100%;max-height:44vh}.on .coin .c{animation:cn 4s linear infinite}.on .coin .c+.c{animation-delay:-1.3s}.on .coin .c+.c+.c{animation-delay:-2.6s}@keyframes cn{from{transform:translateX(0)}to{transform:translateX(440px)}}</style>
+<section class="s wht" id="kolay-para" data-t="Hesap kiralama ve bahis" data-m="3" data-x><div class="two"><div><h2>“Hesabını kirala” teklifi kolay para değil</h2><p>Suç örgütleri, yasa dışı bahis ve dolandırıcılıktan gelen parayı gizlemek için başkalarının banka hesaplarını kullanıyor. Hedefte özellikle gençler var.</p><p>İz sürüldüğünde ilk görünen isim hesap sahibidir. “Bilmiyordum” demek seni kurtarmayabilir; hesapların kapanabilir, hakkında dava açılabilir.</p><p><b>Yasa dışı bahis</b> de benzer başlar: küçük bir kazanç, sonra kaybı geri alma çabası, sonra borç. Sistem senin kaybetmen üzerine kurulu.</p><p style="margin:0"><b>Kural:</b> IBAN, kart, mobil banka şifresi ve telefon hattı kimseye kullandırılmaz. Yaptıysan ailenle birlikte hemen bankaya ve polise git.</p></div>
+<svg class="coin" viewBox="0 0 560 300" role="img" aria-label="Suç gelirinin senin hesabından geçerek suç örgütüne ulaşması"><path d="M60 130h440" stroke="#1c1816" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/><g class="c"><circle cx="60" cy="130" r="17" fill="#ffd02e" stroke="#1c1816" stroke-width="4"/></g><g class="c"><circle cx="60" cy="130" r="17" fill="#ffd02e" stroke="#1c1816" stroke-width="4"/></g><g class="c"><circle cx="60" cy="130" r="17" fill="#ffd02e" stroke="#1c1816" stroke-width="4"/></g>
+<rect x="4" y="80" width="112" height="100" rx="12" fill="#1c1816"/><rect x="210" y="66" width="140" height="128" rx="14" fill="#d62f17"/><rect x="444" y="80" width="112" height="100" rx="12" fill="#1c1816"/><g font-family="Rubik,sans-serif" font-weight="700" text-anchor="middle" fill="#fff" font-size="20"><text x="60" y="126">Suç</text><text x="60" y="150">geliri</text><text x="280" y="126">Senin</text><text x="280" y="150">hesabın</text><text x="500" y="126">Suç</text><text x="500" y="150">örgütü</text></g><path d="M280 250v-42M266 222l14-16 14 16" stroke="#1c1816" stroke-width="5" fill="none"/><text x="280" y="278" font-family="Rubik,sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="#1c1816">Görünen isim: sen</text></svg></div>
+<aside>3 dk, anlatım. EGM 28 Temmuz 2026’da, Trabzon Başsavcılığı Şubat 2026’da bu konuda uyarı yaptı.</aside></section>
+
+<section class="s yel" id="yeni-kurallar" data-t="15 yaş kuralı" data-m="3" data-x><div><h2>Sosyal medyada kurallar 1 Kasım 2026’da değişti</h2><div class="cols" style="--c:3">
+<div class="in"><b style="font-size:2.6em;line-height:1">15 altı</b><p style="margin-top:.5em">Platformlar 15 yaşını doldurmamış kişilere hizmet veremiyor. Yaş, e-Devlet üzerinden doğrulanıyor.</p></div>
+<div class="in"><b style="font-size:2.6em;line-height:1">15-17</b><p style="margin-top:.5em">Hesap gizli ve herkese açılamıyor. Yalnızca takip ettiğin hesaplar mesaj atabiliyor. Canlı yayın, sonsuz kaydırma ve kişiye özel reklam yok.</p></div>
+<div class="in"><b style="font-size:2.6em;line-height:1">31 Mart</b><p style="margin-top:.5em">Eski hesapların en geç 31 Mart 2027’ye kadar doğrulanması gerekiyor. Doğrulama platforma kimliğini değil, yalnızca yaş sınırını geçip geçmediğini bildiriyor.</p></div></div>
+<p class="lead" style="margin:1.3em 0 0"><b>Yeni kural, yeni tuzak demektir.</b> “Hesabın kapanıyor, yaşını doğrula” diye gelen bağlantıya e-Devlet şifreni ya da kimlik fotoğrafını verme. Doğrulamayı yalnızca uygulamayı kendin açarak yap. Yaptırımlar çocuklara değil, platformlara yönelik.</p></div>
+<aside>3 dk, anlatım. 9. sınıfta 15’ini doldurmamış öğrenciler olabilir; kimin hesabı var diye sorma. Kural değişebilir, seminerden önce güncelliğini kontrol et.</aside></section>
+
+<section class="s blk" id="suc" data-t="Şaka mı, suç mu?" data-m="2" data-x><div><h2>“Şaka yaptım” hukukta geçerli bir açıklama değil</h2><div class="rows">
+<div class="hd"><span>Sık duyulan cümle</span><span>Aslında yapılan</span><span>Türk Ceza Kanunu</span></div>
+<div><b>“Şifresini biliyordum, girdim”</b><span>Başkasının hesabına izinsiz girmek</span><span>Bilişim sistemine girme, madde 243</span></div>
+<div><b>“Numarasını gruba attım”</b><span>Kişisel bilgisini izinsiz yaymak</span><span>Verileri hukuka aykırı yayma, madde 136</span></div>
+<div><b>“Konuşmayı herkes görsün”</b><span>Özel görüntü ya da yazışmayı ifşa etmek</span><span>Haberleşmenin ve özel hayatın gizliliği, madde 132 ve 134</span></div>
+<div><b>“Dediğimi yap yoksa yayarım”</b><span>Korkutarak bir şey istemek</span><span>Şantaj, madde 107</span></div>
+<div><b>“Herkes yazıyordu”</b><span>Yorumlarda aşağılamak, küfretmek</span><span>Hakaret, madde 125</span></div></div>
+<p style="max-width:none;margin:1em 0 0">12 yaşından itibaren çocuklar da soruşturulabilir. Bu tablo genel bilgidir; her olayı savcılık ve mahkeme ayrıca değerlendirir.</p></div>
+<aside>2 dk, anlatım. Amaç korkutmak değil: aynı maddeler onları da korur. Mağdur olduklarında dayanakları bunlar.</aside></section>
+
+<style>.ord{display:grid;grid-template-columns:2.4em 1fr;align-items:center}.ord b{font-size:1.2em}</style>
+<section class="s yel" id="calindi" data-t="Hesabın çalındı" data-m="3" data-x><div class="two"><div><h2>Hesabın çalındı. İlk beş adımı sırala</h2><p>Panik yok. İlk yapılacaktan başlayarak doğru sırayla dokun.</p><div class="say" id="os" aria-live="polite" style="background:#fff">Hangisi önce gelir?</div><p style="margin-top:.8em"><button class="b alt" id="or">Baştan başla</button></p></div><div id="ord"></div></div>
+<aside>3 dk. Salon yüksek sesle söylesin. Yanlış dokunuş ceza değil, neden sonra geldiğini açıklar.</aside></section>
+
+<style>.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em;margin:.6em 0 1.2em}.help>div{border-top:4px solid var(--y);padding-top:.7em}.help b{display:block;font-size:1.55em;line-height:1.1;margin-bottom:.3em;color:var(--y)}.help p{margin:0}@media(max-width:760px){.help{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="s blk" id="yardim" data-t="Yardım" data-m="2"><div><h2>Yardım istemek zayıflık değil, en hızlı çözüm</h2><div class="help">
+<div><b>Güvendiğin yetişkin</b><p>Ailen, öğretmenin ya da okulunun rehberlik servisi. İlk konuşma en zorudur, sonrası kolaylaşır.</p></div>
+<div><b>112</b><p>Acil durumda ya da tehlike hissettiğinde ara. Polis ve jandarmaya da buradan ulaşırsın.</p></div>
+<div><b>Şikâyet</b><p>En yakın polis merkezi, jandarma, siber suçlar şubesi ya da Cumhuriyet savcılığı. 18 yaşından küçüksen anne babanla birlikte git.</p></div></div>
+<p style="max-width:none"><b>Yanında götür:</b> ekran görüntüleri, kullanıcı adları, profil ve mesaj bağlantıları, tarih ve saatler. Kart bilgisi verildiyse önce bankayı ara, kartı kapattır.</p>
+<p style="max-width:none"><b>Unutma:</b> Geç haber vermek, hiç haber vermemekten iyidir. Olayın üzerinden günler geçmiş olsa da başvur.</p></div>
+<aside>2 dk. Okulunuzdaki rehber öğretmenin adını burada söyle.</aside></section>
+
+<style>
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-bottom:1em}.tm button{border:0;border-radius:.6em;background:var(--w);color:var(--k);padding:.5em .9em;display:flex;justify-content:space-between;align-items:center;font-weight:700;min-height:56px}.tm b{font-size:2em;line-height:1}.tm .act{background:var(--k);color:#fff}
+#qo{display:grid;grid-template-columns:1fr 1fr;gap:.6em}#qo .opt{margin:0}@media(max-width:760px){#qo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s red" id="yarisma" data-t="Yarışma" data-m="5" data-x><div><div class="tm"><button id="t0">9. sınıflar <b>0</b></button><button id="t1">10. sınıflar <b>0</b></button></div><p class="sm" id="qn"></p><h2 id="qq" style="min-height:2.1em"></h2><div id="qo"></div><div class="say" id="qs" aria-live="polite"></div><div class="row" style="margin-top:.7em"><button class="b" id="qx">Sonraki soru</button><button class="b alt" id="qr" style="background:none">Yarışmayı sıfırla</button></div></div>
+<aside>5 dk. İlk el kaldıran takımın adına dokun, sonra cevabını işaretle. Doğru cevap 1 puan. Yanlışsa öbür takım cevap hakkı alır; önce onun adına dokun.</aside></section>
+
+<style>
+.todo label{display:grid;grid-template-columns:34px 1fr;gap:.8em;align-items:center;padding:.5em 0;border-bottom:2px solid #1c181633;font-size:1.15em;font-weight:500}.todo input{width:30px;height:30px;accent-color:#d62f17}
+.stop{width:100%;max-height:52vh}.on .stop{animation:pop .7s cubic-bezier(.2,.9,.3,1.5)}
+</style>
+<section class="s yel" id="kapanis" data-t="Kapanış" data-m="3"><div class="two"><div><h2>Bugün beş dakikada yap</h2><div class="todo">
+<label><input type="checkbox" id="k1"> E-posta hesabına uzun ve yalnızca oraya ait bir parola koy</label>
+<label><input type="checkbox" id="k2"> E-posta ve sosyal medyada iki adımlı doğrulamayı aç</label>
+<label><input type="checkbox" id="k3"> Sosyal medya hesabını ve konum iznini kontrol et</label>
+<label><input type="checkbox" id="k4"> Ailenle gizli bir aile parolası belirle</label></div>
+<p style="margin-top:1em">Sorusu olan?</p></div>
+<svg class="stop" viewBox="0 0 400 400" role="img" aria-label="Dur, düşün, doğrula yazan sekizgen levha"><path d="M122 18H278L388 128V284L278 394H122L12 284V128z" fill="#8f1c0b" transform="translate(6 6)"/><path d="M122 12H278L388 122V278L278 388H122L12 278V122z" fill="#fff"/><path d="M128 26H272L374 128V272L272 374H128L26 272V128z" fill="#d62f17"/><g fill="#fff" font-family="Rubik,sans-serif" font-weight="800" text-anchor="middle"><text x="200" y="158" font-size="78">Dur</text><text x="200" y="228" font-size="56">Düşün</text><text x="200" y="292" font-size="56">Doğrula</text></g></svg></div>
+<aside>3 dk ve sorular. Telefonları çıkarttırıp ikinci maddeyi birlikte yapabilirsiniz.</aside></section>
+
+<section class="s wht" id="kaynaklar" data-t="Kaynaklar" data-m="0"><div><h2>Kaynaklar</h2>
+<p style="max-width:none"><b>Kullanım ve zorbalık verileri:</b> TÜİK, Çocuklarda Bilişim Teknolojileri Kullanım Araştırması 2026; <a href="https://www.alomaliye.com/?p=194548">bültenin yayımlandığı sayfa</a> üzerinden.</p>
+<p style="max-width:none"><b>Parola uzunluğu:</b> <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators">NIST SP 800-63B-4</a>. Tek başına kullanılan parolada en az 15 karakter ister, karışık karakter zorunluluğunu kaldırır.</p>
+<p style="max-width:none"><b>Dolandırıcılık yöntemleri:</b> Emniyet Genel Müdürlüğü bilgilendirmeleri; <a href="https://www.ntv.com.tr/turkiye/siber-devriye-takipte-2024te-120-bin-sosyal-medya-hesabi-hakkinda-islem-yapildi,oD3h3PQZjEOPyim9RflKHA">NTV</a> ve <a href="https://www.hurriyet.com.tr/haberleri/dolandiriciliga">Hürriyet</a>.</p>
+<p style="max-width:none"><b>Başvuru yolları:</b> <a href="https://cumhuriyetanadolu.meb.k12.tr/meb_iys_dosyalar/15/01/972808/dosyalar/2023_01/19122125_ebeveynler-icin-siber-Farkindalik.pdf">Siber farkındalık kitapçığı</a> (bir MEB okul sitesinde) ve <a href="https://www.ntv.com.tr/turkiye/emniyet-uyardi-iste-dolandiricilarin-yapay-zekali-yeni-yontemi,4WrLc8aPj0iimrPHlgtIWg">EGM açıklaması, NTV</a>.</p>
+<p style="max-width:none"><b>Yaş kuralları:</b> 7578 sayılı Kanun ve 10 Ekim 2026 tarihli yönetmelik; <a href="https://sinanogluhukuk.com/tr/makaleler/sosyal-medya-yas-dogrulama-15-yas-1-kasim">özet 1</a>, <a href="https://www.endeks24.com/sosyal-medya-15-yas-siniri-yururluge-girdi">özet 2</a>.</p>
+<p style="max-width:none"><b>Hesap kiralama:</b> <a href="https://www.trthaber.com/haber/turkiye/emniyetten-vatandaslara-banka-hesabi-uyarisi-952418.html">EGM uyarısı, TRT Haber</a> ve <a href="https://www.milliyet.com.tr/7541267">Trabzon Başsavcılığı, Milliyet</a>. <b>Sahte görüntüler:</b> <a href="https://www.yenisafak.com/gundem/yapay-zekayla-dijital-istismar-4787406">Yeni Şafak</a> ve <a href="https://www.haber7.com/dunya/haber/3636119-yapay-zekanin-karanlik-yuzu-deepfake-tacizleri">Haber7</a>.</p>
+<p style="max-width:none">Senaryolar, kişiler, KargoKuş ve .example ile biten bütün adresler uydurmadır. Parola süreleri sayfada hesaplanan kaba tahminlerdir.</p></div><aside>Soru gelirse açmak için.</aside></section>
+</main>
+
+<style>
+nav{flex:none;background:var(--k);color:#fff;display:flex;align-items:center;gap:4px;padding:4px max(10px,2vw);font-size:16px;position:relative;z-index:3}
+nav button{background:none;border:0;min-width:44px;height:44px;padding:0 10px;border-radius:8px;font-weight:500}nav button:hover,nav [aria-expanded=true]{background:#443a34}nav :focus-visible{outline-color:var(--y);outline-offset:-3px}
+#pg{flex:1;height:6px;background:#443a34;border-radius:6px;overflow:hidden}#pg i{display:block;height:100%;background:var(--y);transition:width .3s}#no{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.pan{position:absolute;bottom:52px;right:0;background:var(--k);color:#fff;padding:14px 18px;max-height:70vh;overflow:auto;width:min(440px,100%);z-index:4;font-size:17px}.pan[hidden]{display:none}#toc button{display:block;width:100%;text-align:left}
+#tim{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:480px){#fsb{display:none}nav button{padding:0 7px}}
+</style>
+<nav aria-label="Sunum"><button id="pv" aria-label="Önceki">←</button><button id="nx" aria-label="Sonraki">→</button><span id="no"></span><div id="pg"><i></i></div><button id="tb" aria-expanded="false">Bölümler</button><button id="nb" aria-expanded="false">Notlar</button><button id="fsb">Tam ekran</button>
+<div class="pan" id="toc" hidden></div><div class="pan" id="nt" hidden><p style="margin:0 0 .5em">Geçen süre <span id="tim">00:00</span></p><div id="nx2"></div></div></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),deck=$('deck'),ALL=[...deck.querySelectorAll('.s')],html=(e,h)=>{e.innerHTML=h};
+const pop=e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
+const say=(e,t)=>{e.textContent=t;pop(e)};
+let cur=0,S=ALL,short=false;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:S[i].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark=i=>{cur=i;ALL.forEach(x=>x.classList.toggle('on',x===S[i]));$('no').textContent=(i+1)+' / '+S.length;$('pg').firstElementChild.style.width=(i+1)/S.length*100+'%';$('nx2').textContent=S[i].querySelector('aside').textContent;try{history.replaceState(null,'','#'+S[i].id)}catch(e){}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.hidden)mark(S.indexOf(e.target))}),{root:deck,threshold:.6});
+const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0)deck.scrollTo({left:S[i].offsetLeft-deck.offsetLeft,behavior:'instant'});return i};
+mark(Math.max(0,fromHash()));ALL.forEach(s=>io.observe(s));addEventListener('hashchange',fromHash);
+const ro=new ResizeObserver(()=>deck.scrollTo({left:S[cur].offsetLeft-deck.offsetLeft,behavior:'instant'}));ro.observe(deck);
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);document.querySelector('[data-go]').onclick=()=>go(1);
+const tog=(p,b)=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)};
+const shut=()=>[['toc','tb'],['nt','nb']].forEach(([p,b])=>{$(p).hidden=true;$(b).setAttribute('aria-expanded',false)});
+$('tb').onclick=()=>{const h=$('toc').hidden;shut();if(h)tog($('toc'),$('tb'))};$('nb').onclick=()=>{const h=$('nt').hidden;shut();if(h)tog($('nt'),$('nb'))};
+const mins=l=>l.reduce((a,x)=>a+ +x.dataset.m,0);
+const toc=()=>html($('toc'),`<button data-k="1" style="background:var(--y);color:var(--k);margin-bottom:8px;font-weight:700">${short?`Tam sürüme dön (${mins(ALL)} dk)`:`Kısa sürüme geç (${mins(ALL.filter(x=>!('x' in x.dataset)))} dk)`}</button>`+S.map((x,i)=>`<button data-i="${i}">${x.dataset.t} <span style="opacity:.7">${+x.dataset.m?x.dataset.m+' dk':''}</span></button>`).join(''));
+const setShort=v=>{const at=S[cur];short=v;ALL.forEach(x=>x.hidden=v&&'x' in x.dataset);S=ALL.filter(x=>!x.hidden);const i=Math.max(0,S.indexOf(at));mark(i);deck.scrollTo({left:S[i].offsetLeft-deck.offsetLeft,behavior:'instant'});toc()};toc();
+$('toc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)setShort(!short);else{go(+b.dataset.i);shut()}};
+$('fsb').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{$('fsb').textContent='Açılamadı'})};
+addEventListener('keydown',e=>{if(e.target.id==='pw')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}else if(e.key==='Escape')shut();else if(e.key.toLowerCase()==='n')$('nb').click()});
+let t0=Date.now();setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('tim').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+
+html($('ppl'),Array.from({length:10},(_,i)=>`<svg viewBox="0 0 40 80" style="--i:${i}" fill="${i===6?'#d62f17':'#1c1816'}" aria-hidden="true"><circle cx="20" cy="14" r="12"/><path d="M4 80V46a16 16 0 0 1 32 0v34z"/></svg>`).join(''));
+
+/* el kaldırma */
+let hands=[0,0,0,0];
+const pq=['Aynı şifreyi birden fazla yerde kullanan','Tuhaf bir hediye ya da kargo mesajı alan','Şifresini bir arkadaşına söylemiş olan','Bir tanıdığının hesabı çalınan'];
+html($('polls'),pq.map((q,i)=>`<div class="poll"><span>${q}</span><div class="t"><i></i></div><div class="cnt"><button class="b alt" data-p="${i}" data-d="-1" aria-label="Bir azalt">−</button><b>0</b><button class="b" data-p="${i}" data-d="1" aria-label="Bir artır">+</button><button class="b" data-p="${i}" data-d="5" aria-label="Beş artır">+5</button></div></div>`).join(''));
+const drawP=()=>{const m=Math.max(20,...hands);[...$('polls').children].forEach((r,i)=>{r.querySelector('i').style.width=hands[i]/m*100+'%';r.querySelector('b').textContent=hands[i]})};
+$('polls').onclick=e=>{const d=e.target.dataset;if(d.p){hands[d.p]=Math.max(0,hands[d.p]+ +d.d);drawP()}};
+
+/* oltalama */
+const cl=['Kurumsal bir firma genellikle kendi adıyla mesaj atar. Yine de gönderen adı taklit edilebilir; tek başına kanıt sayılmaz.','Adını bilmiyor. Aynı mesaj binlerce kişiye birden gönderilmiş olabilir.','Acele ettiriyor. Süre baskısı, düşünmeni engellemek için kurulur.','Küçük tutar seni rahatlatır. Asıl istenen 14,90 TL değil, kart bilgilerin.','Adres firmanın gerçek adresi değil. Kontrol etmek istersen bağlantıya dokunma, uygulamayı kendin aç.'];
+document.querySelectorAll('.clue').forEach(b=>b.onclick=()=>{b.classList.add('f');const n=document.querySelectorAll('.clue.f').length;$('cn').textContent=n+' / 5';say($('cs'),cl[b.dataset.c]+(n===5?' Beşini de buldunuz!':''))});
+
+/* adres */
+const ur=[['https://','kargokus-takip.example','/paket',0,'“kargokus-takip” bambaşka bir isim. Tire ile eklenen kelimeyi herkes satın alabilir.'],['https://kargokus.','odeme-al.example','/kargokus',0,'Asıl isim “odeme-al”. Soldaki kargokus yalnızca bir alt adres, sağdaki ise bir sayfa adı.'],['https://takip.','kargokus.example','/paket',1,'Doğru. Uzantının solundaki isim kargokus. Baştaki “takip” o firmanın kendi alt adresi.'],['https://','karg0kus.example','/takip',0,'Dikkatli bak: “o” harfi yerine sıfır var.']];
+html($('urls'),ur.map((u,i)=>`<button class="opt url" data-i="${i}">${u[0]}<em>${u[1]}</em>${u[2]}</button>`).join(''));
+$('urls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=ur[b.dataset.i];b.classList.add('show',u[3]?'ok':'no');if(u[3])b.classList.remove('show');say($('us'),u[4])};
+
+/* tuzak oyunu */
+const G=[['SMS, bilinmeyen numara','Paketiniz teslim edilemedi. Adresinizi 1 saat içinde güncelleyin: kargokus-adres.example',1,'Acele ettiriyor ve tanımadığın bir adrese yolluyor. Paket bekliyorsan uygulamayı kendin aç.'],['Sınıf grubu, sınıf başkanı','Yarınki matematik yazılısı 3. derste. Cetvel getirmeyi unutmayın.',0,'Bağlantı yok, bilgi ya da para istemiyor. Her mesajdan korkmaya gerek yok.'],['DM, yakın arkadaşın','Yarışmadayım, oy verir misin? Telefonuna 6 haneli kod gelecek, onu bana atman yeterli',1,'O kod senin hesabının anahtarı. Arkadaşının hesabı çalınmış olabilir. Onu telefonla ara.'],['E-posta, kullandığın uygulama','Yeni bir cihazdan giriş yapıldı. Sen değilsen uygulamayı aç ve Ayarlar, Güvenlik bölümünden kontrol et.',0,'Bağlantıya yollamıyor, kendin kontrol etmeni istiyor. Uygulamayı kendin açtığın sürece güvenli. İçinde “buraya tıkla” olsaydı şüphelenirdik.'],['Oyun içi sohbet','Bugüne özel 1000 elmas bedava! Oyuncu adın ve şifrenle giriş yap, anında yüklensin',1,'Hiçbir oyun şifreni sohbetten istemez. Bedava ödülün bedeli hesabın olur.'],['Hikâye reklamı','Profiline kim bakmış, kim takipten çıkmış? Hesabınla bağlan, hemen gör',1,'Emniyet, “takipten çıkaranları görme” ve “mavi tık” vaatleriyle hesap çalındığını açıkladı.'],['DM, tanımadığın biri','Kolay para! Banka hesabını iki gün kullanalım, gelen paranın %10’u senin',1,'Suçtan gelen parayı senin hesabından geçirmek istiyorlar. Hesap sahibi olarak sorumlu tutulabilirsin.']];
+let gi=0,gr=[];
+const dg=()=>{const g=G[gi];$('gm').textContent='';const a=document.createElement('div'),b=document.createElement('p');a.className='sm';a.textContent=g[0];b.textContent=g[1];b.style.cssText='font-size:1.2em;font-weight:500;margin:.4em 0 0';$('gm').append(a,b);pop($('gm'));$('ge').textContent='Oyunu ver.';$('gt').disabled=$('gs').disabled=false;$('gn').disabled=true;$('gn').textContent=gi===G.length-1?'Baştan oyna':'Sıradaki mesaj';html($('gd'),G.map((_,i)=>`<i class="${gr[i]==null?'':gr[i]?'y':'n'}"></i>`).join(''))};
+const ans=v=>{const g=G[gi],ok=v===g[2];gr[gi]=ok;$('gt').disabled=$('gs').disabled=true;$('gn').disabled=false;say($('ge'),(ok?'Doğru. ':g[2]?'Bu bir tuzaktı. ':'Bu güvenliydi. ')+g[3]+(gi===G.length-1?` Sonuç: ${gr.filter(Boolean).length} / ${G.length}.`:''));$('gd').children[gi].className=ok?'y':'n'};
+$('gt').onclick=()=>ans(1);$('gs').onclick=()=>ans(0);$('gn').onclick=()=>{gi++;if(gi>=G.length){gi=0;gr=[]}dg()};dg();
+
+/* şifre */
+const bad=['123456','password','sifre','parola','qwerty','asdf','galatasaray','fenerbahce','besiktas','trabzonspor','admin','iloveyou','seniseviyorum','deniz','ahmet','mehmet','mustafa','ayse','fatma','zeynep','elif','yusuf','emre','ece','turkiye','istanbul','ankara','soma','manisa'];
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[şŞ]/g,'s').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[@4]/g,'a').replace(/0/g,'o').replace(/3/g,'e').replace(/\$/g,'s').replace(/1/g,'i');
+const est=p=>{const low=p.toLocaleLowerCase('tr');
+ if(/^(.)\1*$/.test(p)||/^\d{1,8}$/.test(p)||'abcdefghijklmnopqrstuvwxyz'.includes(low)||'01234567890'.includes(p))return[14,'Yalnızca birkaç rakam ya da sıralı karakter. İlk denenenlerden.'];
+ const w=[...new Set(low.split(/[\s\-_.]+/).filter(x=>/^\p{L}{3,}$/u.test(x)))];
+ let pool=0;if(/\p{Ll}/u.test(p))pool+=26;if(/\p{Lu}/u.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^\p{L}\d]/u.test(p))pool+=32;
+ const cb=l=>l*Math.log2(pool||26);
+ if(w.length>=2&&w.join('').length>=p.replace(/[\s\-_.]/g,'').length-3)return[Math.min(cb(p.length),w.length*12.9),w.length<5?`${w.length} kelime var. Kelime ekledikçe süre katlanarak artar.`:`${w.length} kelime. Kelimeler rastgele seçildiyse hem güçlü hem akılda kalıcı.`];
+ const n=norm(p),h=[...bad].sort((a,b)=>b.length-a.length).find(x=>n.includes(x)||low.includes(x));
+ if(h){return[Math.min(cb(p.length),10+Math.max(0,p.length-h.length)*3.5),'İsim, takım ya da bilinen bir kelime içeriyor. Sonuna yıl eklemek ya da harfi @ yapmak programları şaşırtmaz.']}
+ if(/(19|20)\d\d$/.test(p)&&p.length<14)return[Math.min(cb(p.length),cb(p.length-4)+6),'Sonundaki yıl çok tahmin edilir bir ek.'];
+ return[cb(p.length),p.length<12?'Karışık ama kısa. Uzunluk en büyük silahın.':'Uzun ve tahmin edilmesi zor. Bunu parola yöneticisi üretip saklayabilir.']};
+const dur=s=>{if(s<1)return'Anında';const u=[['yıl',31557600],['gün',86400],['saat',3600],['dakika',60],['saniye',1]].find(x=>s>=x[1]);const n=s/u[1];if(u[0]!=='yıl'||n<1e3)return Math.round(n)+' '+u[0];if(n<1e6)return Math.round(n/1e3)+' bin yıl';if(n<1e9)return Math.round(n/1e6)+' milyon yıl';return'Milyarlarca yıl'};
+const pwd=()=>{const p=$('pw').value;if(!p){$('pt').textContent='…';$('pm').style.width='0';$('pe').textContent='Bir örneğe dokun ya da yaz.';return}const[b,m]=est(p);$('pt').textContent=dur(2**b/2/1e10);$('pm').style.width=Math.min(100,b/90*100)+'%';$('pm').style.background=b<58?'#d62f17':'#1c1816';$('pe').textContent=m};
+html($('chips'),['deniz2011','G@latasaray1905','k7#Qz!2m','limon tren bulut kemer sazan','limon tren bulut kemer sazan vida'].map(c=>`<button class="chip">${c}</button>`).join(''));
+$('chips').onclick=e=>{if(e.target.className==='chip'){$('pw').value=e.target.textContent;pwd()}};$('pw').oninput=pwd;$('pw').value='deniz2011';pwd();
+
+/* domino */
+html($('dom'),['Oyun sitesi','E-posta','Instagram','Okul hesabı','Bulut fotoğraf','Alışveriş'].map(x=>`<div><span>${x}</span></div>`).join(''));
+let dt=[];const dreset=()=>{dt.forEach(clearTimeout);dt=[];[...$('dom').children].forEach(x=>x.className='')};
+$('dg').onclick=()=>{dreset();const k=$('dq').checked;[...$('dom').children].slice(0,k?1:6).forEach((x,i)=>dt.push(setTimeout(()=>x.className='d',60+i*280)));dt.push(setTimeout(()=>say($('ds'),k?'Yalnızca oyun sitesi düştü. Şifresini değiştir, hayatına devam et.':'Altı hesap birden gitti. E-postan düşünce diğerlerinin şifresi de oradan sıfırlanabilir.'),k?600:1900))};
+$('dr').onclick=()=>{dreset();say($('ds'),'Hesaplar yeniden ayakta.')};$('dq').onchange=dreset;
+
+/* iki adım */
+let ft=[];const freset=()=>{ft.forEach(clearTimeout);ft=[];$('th').style.left='3%';$('g1').classList.remove('open');$('g2').classList.toggle('open',!$('fa').checked);$('trk').classList.remove('shake')};
+$('fa').onchange=()=>{freset();say($('fs'),$('fa').checked?'İkinci kapı indi.':'Yalnızca şifre kapısı kaldı.')};
+$('fg').onclick=()=>{freset();const f=$('fa').checked,at=(t,fn)=>ft.push(setTimeout(fn,t));at(50,()=>$('th').style.left='calc(38% - 3em)');at(900,()=>{$('g1').classList.add('open');say($('fs'),'Şifre doğru, ilk kapı açıldı.')});at(1700,()=>$('th').style.left=f?'calc(64% - 3em)':'72%');at(2600,()=>{if(f){$('trk').classList.add('shake');say($('fs'),'Kod senin telefonunda. Saldırgan kapıda kaldı. Bir giriş kodu gelirse şifreni hemen değiştir.')}else say($('fs'),'Saldırgan içeride. Şifre tek başına yetti.')})};freset();
+
+/* ayak izi */
+const H=[[15.5,35,'Sokak tabelası: Lale Sokak. Evinin sokağını biliyoruz.'],[60,79,'Formadaki arma: hangi okula gittiğini biliyoruz.'],[84,28,'Duvardaki ders programı: hangi gün saat kaçta çıktığını biliyoruz.'],[21,88,'Masadaki bilet: barkodu okunabiliyor. Başkası kullanabilir ya da ayrıntılarını görebilir.'],[95,97,'Konum etiketi: her salı 18.00’de nerede olduğunu biliyoruz.']];
+html($('hs'),H.map((h,i)=>`<button class="hs" style="left:${h[0]}%;top:${h[1]}%" data-i="${i}" aria-label="İpucu ${i+1}">${i+1}</button>`).join(''));
+$('hs').onclick=e=>{const b=e.target;if(b.dataset.i==null)return;b.classList.add('f');const n=$('hs').querySelectorAll('.f').length;$('hc').textContent=n+' / 5';say($('hsay'),H[b.dataset.i][2]+(n===5?' Hepsi tek kareden çıktı.':''))};
+
+/* seçenekli senaryolar */
+html($('wv'),Array.from({length:17},(_,i)=>`<i style="--i:${i*3%11}"></i>`).join(''));
+const sc=(box,out,o)=>{html($(box),o.map((x,i)=>`<button class="opt" data-i="${i}">${x[0]}</button>`).join(''));$(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=o[b.dataset.i];b.classList.add(x[1]?'ok':'no');say($(out),x[2])}};
+sc('ai','as',[['Hemen para gönderirim, abim zor durumda',0,'Tam da istenen bu: korku, acele ve sır. Gönderilen para çoğu zaman geri alınamaz.'],['Kapatır, abimi kendi numarasından ararım',1,'En güvenli yol. Ulaşamazsan ailenden birine hemen haber ver. “Kimseye söyleme” cümlesi başlı başına alarmdır.'],['Aile parolamızı sorarım',1,'Çok iyi. Yalnızca ailenin bildiği bir kelimeyi ses taklidi bilemez. Yine de kapatıp kendi numarasından ara.'],['Sesini dikkatle dinler, robotik mi diye bakarım',0,'Güvenilir değil. Taklit sesler kulağın ayırt edemeyeceği kadar iyi olabilir. Sesi değil, kişiyi doğrula.']]);
+sc('zb','zs',[['Gülen yüz atarım, herkes atıyor',0,'Fotoğrafı yayana “devam et” demiş olursun. Karşı taraftaki kişi her bildirimi görüyor.'],['Görmezden gelirim, beni ilgilendirmez',0,'Sessizlik çoğu zaman onay gibi görünür. Grupta konuşmak zorsa ona özelden yazabilirsin.'],['Arkadaşıma özelden yazarım: “Yanındayım”',1,'En değerli hamlelerden biri. Yalnız olmadığını bilmek, yardım istemesini kolaylaştırır.'],['Ekran görüntüsü alır, bir öğretmene ya da rehberliğe söylerim',1,'Doğru. Kanıtı kimseyle paylaşma, yalnızca yetişkine göster. Bu ispiyonculuk değil, zararı durdurmaktır. Görüntü müstehcense kaydetme ve iletme; hemen bir yetişkine haber ver.'],['Yapana aynısını yaparım',0,'Artık iki mağdur ve iki sorumlu var. Haklıyken haksız duruma düşersin.']]);
+
+/* sıralama */
+const O=['Ekran görüntüsü al: tuhaf mesajlar, giriş bildirimleri','Güvenli bir cihazdan e-posta şifreni değiştir','Uygulamanın hesap kurtarma sayfasından hesabı geri al','Diğer oturumları kapat, iki adımlı doğrulamayı aç','Arkadaşlarını uyar, zarar varsa ailenle şikâyette bulun'],OW=['','Önce kanıt: hesap kapanırsa ya da mesajlar silinirse elinde bir şey kalmaz.','Önce e-posta: saldırgan e-postandaysa hesabı yeniden ele geçirir.','Önce hesabı geri almalısın, ayarlara ancak o zaman ulaşırsın.','Bu da acil. Hatta bir arkadaşından rica et, sen uğraşırken o duyursun. Ama sırada başka bir adım var.'],mix=[3,1,4,0,2];
+let on=0;const dro=()=>{on=0;html($('ord'),mix.map(i=>`<button class="opt ord" data-i="${i}"><b>?</b><span>${O[i]}</span></button>`).join(''))};
+$('ord').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;if(+b.dataset.i===on){on++;b.classList.remove('no');b.classList.add('ok');b.firstChild.textContent=on;say($('os'),on===5?'Sıra tamam. Zor bir gün olurdu ama artık ne yapacağını biliyorsun.':'Doğru. Sırada ne var?')}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700);say($('os'),OW[b.dataset.i])}};
+$('or').onclick=()=>{dro();say($('os'),'Hangisi önce gelir?')};dro();
+
+/* yarışma */
+const Q=[['Arkadaşın telefonuna gelen kodu istiyor. İlk işin ne?',['Kodu gönderirim','Onu telefonla ararım','Kodun yarısını yollarım','Kod gelince silip unuturum'],1,'Kod senin hesabının anahtarı. Arkadaşının hesabı çalınmış olabilir.'],['Adreste kilit işareti varsa ne kesindir?',['Site gerçektir','Sitede virüs yoktur','Bağlantı şifrelidir','Site devlete aittir'],2,'Kilit yalnızca bağlantıyı anlatır, sitenin sahibini değil.'],['Hangisi en güçlü parola?',['Fenerbahce1907!','P@ssw0rd2026','Zx9!k','vişne kablo tilki sabun pusula'],3,'İlgisiz ve rastgele kelimelerden oluşan uzun parola kazanır.'],['Önce hangi hesabını güçlendirmelisin?',['E-posta','Oyun hesabı','Müzik uygulaması','Hangisi olduğu fark etmez'],0,'Diğer hesapların şifreleri e-postadan sıfırlanır.'],['takip.kargokus.example adresinin sahibi hangi isim?',['takip','kargokus','example','Anlaşılamaz'],1,'Uzantının hemen solundaki isme bakılır.'],['Biri seni özel bir görüntüyle tehdit ediyor. Hangisi doğru?',['İstediği parayı öderim','Bütün yazışmayı silerim','Kanıtı saklar, bir yetişkine söylerim','Tek başıma pazarlık ederim'],2,'Suçlu olan sen değilsin ve tek başına çözmek zorunda değilsin.'],['Okulda ortak bilgisayarda işin bitti. Ne yaparsın?',['Sekmeyi kapatırım','Hesaptan çıkış yaparım','Ekranı kapatırım','Tarayıcıyı küçültürüm'],1,'Sekme kapansa da oturum açık kalabilir.']];
+let qi=0,team=0,sc2=[0,0],done=false;
+const drawT=()=>[0,1].forEach(i=>{$('t'+i).classList.toggle('act',team===i);$('t'+i).setAttribute('aria-pressed',team===i);$('t'+i).querySelector('b').textContent=sc2[i]});
+const dq2=()=>{done=false;const q=Q[qi];$('qn').textContent=`Soru ${qi+1} / ${Q.length}. Cevaplayan takımı seç, sonra şıkkı işaretle.`;$('qq').textContent=q[0];html($('qo'),q[1].map((a,i)=>`<button class="opt" data-i="${i}">${a}</button>`).join(''));$('qs').textContent='Hazır mısınız?';$('qx').disabled=qi===Q.length-1;drawT()};
+$('t0').onclick=()=>{team=0;drawT()};$('t1').onclick=()=>{team=1;drawT()};
+$('qo').onclick=e=>{const b=e.target.closest('button');if(!b||done||b.disabled)return;const q=Q[qi];if(+b.dataset.i===q[2]){done=true;b.classList.add('ok');sc2[team]++;drawT();pop($('t'+team));let m='Doğru! '+q[3];if(qi===Q.length-1)m+=sc2[0]===sc2[1]?' Yarışma berabere bitti.':` Kazanan: ${sc2[0]>sc2[1]?9:10}. sınıflar.`;say($('qs'),m)}else{b.classList.add('no');b.disabled=true;team=1-team;drawT();say($('qs'),`Olmadı. Söz ${team?10:9}. sınıflarda.`)}};
+$('qx').onclick=()=>{if(qi<Q.length-1){qi++;dq2()}};$('qr').onclick=()=>{qi=0;sc2=[0,0];team=0;dq2()};dq2();
+
+const hot=self.claude?.hot;hot?.snapshot(()=>({short,hands,sc2,qi,team,t0}));
+const st=d=>{if(d?.hands){hands=d.hands;sc2=d.sc2;qi=d.qi;team=d.team;t0=d.t0;dq2();if(d.short)setShort(true)}drawP()};
+hot?.ready?hot.ready(st):st(hot?.data);
+}
+</script></body></html>
